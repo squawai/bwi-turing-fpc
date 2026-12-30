@@ -1,0 +1,289 @@
+\section{λ項への翻訳とβη簡約}\label{sec:lambda}
+BWIの閉項を$\lambda$項に翻訳すると、可能な簡約が増える。
+BWIでは引数が不足して止まる項も、$\lambda$の下で簡約を続けられるからである（例\ref{ex:eta}）。
+そのため、\S\ref{sec:head}の結果だけでは、$\lambda$項に翻訳した場合の答えは決まらない。
+この節では、$\beta$簡約に加えて$\eta$簡約を許しても、答えは否定的であることを示す。
+証明では、$\lambda$項の弱頭部簡約に対応するBWIの頭部簡約を取り出し、命題\ref{prop:main}を使う。
+
+\subsection{翻訳と定理}
+\begin{definition}[翻訳]\label{def:translation}
+BWI項からλ項への写像$\sem{\cdot}$を
+\[
+ \sem{\B}=\lambda abc.\,a(bc),\qquad
+ \sem{\W}=\lambda ab.\,abb,\qquad
+ \sem{\I}=\lambda a.\,a,\qquad
+ \sem{MN}=\sem{M}\sem{N},\qquad
+ \sem{v}=v
+\]
+で定める（$v$は変数）。
+\end{definition}
+$\to_\beta$は、$\lambda$抽象の内部を含む任意の位置での1ステップの$\beta$簡約とする。
+$\to_{\beta\eta}$は、任意の位置での1ステップの$\beta$簡約または$\eta$簡約
+$\lambda y.\,My\to M$（$y$は$M$に自由に現れない）とする。
+$\lambda$項はα同値で同一視し、$c_v(M)$で$v$の自由な出現の個数を表す。
+BWIで$s\to t$ならば$\sem{s}\to_\beta^{+}\sem{t}$である。
+
+\begin{theorem}[βη版]\label{thm:betaeta}
+BWIの閉項$\Theta$で
+\[
+ \sem{\Theta}x\to_{\beta\eta}^{*}x(\sem{\Theta}x)
+\]
+を満たすものは存在しない。右辺の$\sem{\Theta}$は左辺と同じ$\lambda$項である。
+\end{theorem}
+\begin{corollary}[β版]\label{thm:beta}
+BWIの閉項$\Theta$で$\sem{\Theta}x\to_\beta^{*}x(\sem{\Theta}x)$を満たすものは存在しない。
+\end{corollary}
+
+$\eta$簡約があると、$\sem{\Theta}x$が$\lambda$抽象を経て$x$を頭に持つ項になることがある。
+\begin{example}\label{ex:eta}
+$\Theta\defeq\W(\B(\B\I))$とすると、BWIでは
+\[
+ \Theta x\to\B(\B\I)xx\to\B\I(xx)
+\]
+で止まり、最後の項の頭の$\B$には引数が二つしかない。一方
+\[
+ \sem{\B\I(xx)}\to_\beta^{*}\lambda c.\,\sem{\I}(xxc)\to_\beta\lambda c.\,xxc\to_\eta xx
+\]
+なので、$\sem{\Theta}x\to_{\beta\eta}^{*}xx$である。BWIでは$\Theta xy\red xxy$となる。
+\end{example}
+このような場合も、不足する引数を補えば、BWIの頭部簡約で$x$が項の先頭に出る。
+例\ref{ex:eta}では、$\Theta x$の後ろに変数$y$を一つ付ければよい。
+定理\ref{thm:betaeta}の証明でも、必要な個数の$y$を付けてから命題\ref{prop:main}を使う。
+命題\ref{prop:main}で、$x$の後ろに$y$が並ぶ項も扱ったのはこのためである。
+
+\subsection{β簡約とη展開への分解}
+\begin{definition}[η展開]\label{def:etaexp}
+$\lambda$項の関係$M\etx N$（$M$は$N$のη展開）を、次の規則で帰納的に定める。
+\begin{enumerate}[label=(\alph*)]
+\item 変数$v$について$v\etx v$。
+\item $M\etx N$ならば$\lambda y.M\etx\lambda y.N$。
+  $M_1\etx N_1$、$M_2\etx N_2$ならば$M_1M_2\etx N_1N_2$。
+\item $P\etx Ny$で$y$が$N$に自由に現れないならば、$\lambda y.P\etx N$。
+\end{enumerate}
+\end{definition}
+
+$M\sigma$は変数の捕獲を避ける同時代入とする。$\sigma[y\mapsto A]$は、$y$を$A$に、
+$v\ne y$を$\sigma(v)$に写す代入である。$v\ne y$のとき、$\sigma(v)$の中の自由な$y$はそのまま残る。
+以下、新しい変数$r$は、考えている項にも、それらの自由変数に代入する有限個の項にも現れないように選ぶ。
+束縛変数をα変換すると
+\[
+ ((\lambda y.L)\sigma)Z
+ =(\lambda r.\,L(\sigma[y\mapsto r]))Z
+ \to_\beta L(\sigma[y\mapsto Z]).
+\]
+
+\begin{lemma}\label{lem:etaexp}
+\begin{enumerate}[label=(\roman*)]
+\item $\etx$は反射的かつ推移的である。
+\item $M\etx N$で、すべての変数$v$について$\sigma(v)\etx\tau(v)$ならば、$M\sigma\etx N\tau$である。
+\item $N\to_\eta N'$ならば$N\etx N'$である。
+\item $M\etx N$ならば、任意の変数$v$について$c_v(M)=c_v(N)$である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+反射性は項についての帰納法による。
+(ii)と(iv)は、定義\ref{def:etaexp}の規則による$M\etx N$の導出についての帰納法で示す。
+
+推移性を、$M\etx N$の導出についての帰納法で示す。$N\etx L$とする。
+$M=\lambda y.P$が(c)で得られたときは、$P\etx Ny$と$Ny\etx Ly$から、
+帰納法の仮定により$P\etx Ly$となり、$\lambda y.P\etx L$である。
+$M=\lambda y.M_0$、$N=\lambda y.N_0$が(b)で得られたときは、
+$N\etx L$の最後の規則が(b)でも(c)でも、その前提に帰納法の仮定を使えばよい。
+残りの場合は明らかである。
+
+(iii)は、根の縮約については反射性と(c)から、それ以外の位置については(b)と反射性から従う。
+\end{proof}
+
+\begin{lemma}\label{lem:simulate}
+$M\etx N$、$N\to_\beta N'$ならば、$M\to_\beta^{*}M'$かつ$M'\etx N'$となる$M'$がある。
+\end{lemma}
+\begin{proof}
+任意の代入$\sigma$について、次の二つを$M\etx N$の導出についての帰納法で同時に示す。
+\begin{enumerate}[label=(\Alph*)]
+\item $N\to_\beta N'$ならば、$M\sigma\to_\beta^{*}M'\etx N'\sigma$となる$M'$がある。
+\item $N=\lambda y.L$で$Z\etx A$ならば、$(M\sigma)Z\to_\beta^{*}M'\etx L(\sigma[y\mapsto A])$となる$M'$がある。
+\end{enumerate}
+$\sigma$を恒等代入とした(A)が求める主張である。
+
+\textbf{適用$M_1M_2\etx N_1N_2$のとき。}
+(A)で$N_1N_2=(\lambda y.L)N_2$を根で縮約する場合は、
+$M_1\etx\lambda y.L$への帰納法の仮定(B)を$Z=M_2\sigma$、$A=N_2\sigma$で使う。
+補題\ref{lem:etaexp}(ii)から$Z\etx A$であり、$L(\sigma[y\mapsto N_2\sigma])=(L[y:=N_2])\sigma$である。
+真の部分項で縮約する場合は、その側の(A)と補題\ref{lem:etaexp}(ii)を使う。
+
+\textbf{抽象$\lambda y.M_0\etx\lambda y.N_0$のとき。}
+(A)では、新しい変数$r$を取り、$M_0$の(A)を代入$\sigma[y\mapsto r]$で使って両辺を$\lambda r$で抽象する。
+(B)では、補題\ref{lem:etaexp}(ii)により
+\[
+ ((\lambda y.M_0)\sigma)Z\to_\beta M_0(\sigma[y\mapsto Z])\etx N_0(\sigma[y\mapsto A]).
+\]
+
+\textbf{$P\etx Ny$から$\lambda y.P\etx N$を得たとき。}
+(A)では、新しい変数$r$を取り、$Ny\to_\beta N'y$に$P$の(A)を代入$\sigma[y\mapsto r]$で使う。
+$y$は$N$にも$N'$にも自由に現れないので、$P(\sigma[y\mapsto r])\to_\beta^{*}Q\etx (N'\sigma)r$となる。
+$r$は$N'\sigma$に自由に現れないから、(c)により$\lambda r.Q\etx N'\sigma$を得る。
+
+(B)では、$y$が$N$に自由に現れないので、束縛変数を$y$に揃えて$N=\lambda y.L$と書ける。
+$Ny\to_\beta L$に$P$の(A)を代入$\sigma[y\mapsto Z]$で使うと
+\[
+ ((\lambda y.P)\sigma)Z\to_\beta P(\sigma[y\mapsto Z])\to_\beta^{*}M'\etx L(\sigma[y\mapsto Z])
+\]
+となる。$Z\etx A$と補題\ref{lem:etaexp}(ii)から$L(\sigma[y\mapsto Z])\etx L(\sigma[y\mapsto A])$なので、推移性により主張を得る。
+\end{proof}
+
+\begin{corollary}[βη簡約の分解]\label{cor:postpone}
+$M\to_{\beta\eta}^{*}N$ならば、$M\to_\beta^{*}P$かつ$P\etx N$となる$P$がある。
+\end{corollary}
+\begin{proof}
+簡約列の長さについての帰納法による。
+最後のステップが$\beta$なら補題\ref{lem:simulate}を、$\eta$なら補題\ref{lem:etaexp}の(iii)と(i)を使う。
+\end{proof}
+これは、$\eta$簡約を$\beta$簡約の後に移せるという定理（$\eta$-postponement）に当たる。
+
+\begin{lemma}[引数の補充]\label{lem:unfold}
+$P\etx xA_1\cdots A_m$とする。ある$k\ge0$があって、
+$x$を動かさない任意の代入$\sigma$と任意の項$Z_1,\dots,Z_k$について
+\[
+ (P\sigma)Z_1\cdots Z_k\to_\beta^{*}xA_1'\cdots A_m'Y_1\cdots Y_k,
+ \qquad A_i'\etx A_i\sigma,\quad Y_j\etx Z_j
+\]
+となる項$A_i',Y_j$がある。
+\end{lemma}
+\begin{proof}
+$P\etx xA_1\cdots A_m$の導出についての帰納法による。$P=x$なら$k=0$でよい。
+
+$P=P_1P_2$、$P_1\etx xA_1\cdots A_{m-1}$、$P_2\etx A_m$のとき、
+$P_1$に対する個数を$k_1$とする。
+$k_1=0$なら$k=0$でよい。
+$k_1\ge1$なら$k=k_1-1$とし、$P_1$への帰納法の仮定を引数$P_2\sigma,Z_1,\dots,Z_k$で使う。
+最初に補った引数$P_2\sigma$に対応する項を$A_m'$とする。$A_m'$は$P_2\sigma$のη展開である。
+補題\ref{lem:etaexp}(ii)から$P_2\sigma\etx A_m\sigma$なので、推移性により$A_m'$は$A_m\sigma$のη展開でもある。
+
+$P=\lambda y.P_0$、$P_0\etx xA_1\cdots A_my$のとき、
+$P_0$に対する個数を$k_0$とし、$k=k_0+1$とする。
+$\tau=\sigma[y\mapsto Z_1]$と置く。(c)の条件から$y$は$xA_1\cdots A_m$に自由に現れないので、
+$\tau(x)=x$かつ各$i$について$A_i\tau=A_i\sigma$である。
+\[
+ ((\lambda y.P_0)\sigma)Z_1Z_2\cdots Z_k\to_\beta(P_0\tau)Z_2\cdots Z_k
+\]
+の右辺に、代入$\tau$についての帰納法の仮定を使う。
+最後の引数$y$に対応する項を$Y_1$とすれば、$Y_1\etx\tau(y)=Z_1$である。
+\end{proof}
+
+\subsection{頭部簡約の対応}
+$\lambda$項の弱頭部簡約$\to_{wh}$を
+$(\lambda y.M)N\vec L\to_{wh}M[y:=N]\vec L$で定める。
+
+\begin{lemma}[λ項の弱頭部簡約への分解]\label{lem:lambda-factor}
+$M\to_\beta^{*}xN_0\cdots N_k$ならば、
+$M\to_{wh}^{*}xM_0\cdots M_k$かつ$M_i\to_\beta^{*}N_i$（$0\le i\le k$）となる$M_0,\dots,M_k$がある。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:factor}と同じ方法による。
+関係$M\std N$を、$v\std v$、適用と抽象についての合同性、
+および「$M\to_{wh}M'$、$M'\std N$ならば$M\std N$」で帰納的に定める。
+$\to_{wh}$は代入で保たれるので、$M\std M'$、$N\std N'$ならば$M[y:=N]\std M'[y:=N']$である。
+
+$M\std N$かつ$N\to_\beta N'$ならば$M\std N'$であることを、縮約する位置についての帰納法で示す。
+根で$N=(\lambda y.K)L$を縮約するときは、
+\[
+ M\to_{wh}^{*}(\lambda y.K')L',\qquad K'\std K,\quad L'\std L
+\]
+となる$K',L'$があり、$(\lambda y.K')L'\to_{wh}K'[y:=L']\std K[y:=L]$である。
+それ以外の位置では、部分項に帰納法の仮定を使う。
+
+したがって$M\std xN_0\cdots N_k$であり、右端の引数から順に外して主張を得る。
+\end{proof}
+
+\begin{lemma}[頭部簡約の対応]\label{lem:head-correspond}
+$C$をBWI項（変数を含んでよい）、$x$を変数とする。
+$\sem{C}\to_{wh}^{*}xM_0\cdots M_k$ならば、BWIで
+\[
+ C\hred xQ_0\cdots Q_k,\qquad \sem{Q_i}=M_i\quad(0\le i\le k)
+\]
+となる$Q_0,\dots,Q_k$がある。
+\end{lemma}
+\begin{proof}
+$\to_{wh}$は決定的である。左辺の簡約列の長さについての帰納法による。
+$C=HA_1\cdots A_m$と書く。
+\begin{itemize}
+\item $H$が定数で、規則に必要な個数の引数があるとき、
+  $C\to_h C'$について、$\sem{C}$の弱頭部簡約は1ステップ以上で$\sem{C'}$に達する。例えば$\B$では
+  \[
+   (\lambda abc.\,a(bc))\sem{A_1}\sem{A_2}\sem{A_3}\cdots
+   \to_{wh}^{*}\sem{A_1}(\sem{A_2}\sem{A_3})\cdots
+  \]
+  である。途中の項は弱頭部簡約できるので、終点$xM_0\cdots M_k$ではない。
+  $C'$に帰納法の仮定を使う。
+\item $H$が定数で、引数が不足しているとき、$\sem{C}$の弱頭部簡約は$\lambda$抽象で止まる。
+  これは仮定に反する。
+\item $H$が変数のとき、$\sem{C}$は弱頭部簡約できない。したがって$\sem{C}=xM_0\cdots M_k$である。\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{定理の証明}
+翻訳$\sem{C}$は$\lambda$I項、すなわち、どの部分項$\lambda y.M$でも$y$が$M$に自由に現れる項である。
+\begin{lemma}[出現数の単調性]\label{lem:beta-monotone}
+$\lambda$I項を$\beta$簡約して得られる項は$\lambda$I項である。
+$M$が$\lambda$I項で$M\to_\beta^{*}N$ならば、任意の変数$v$について$c_v(M)\le c_v(N)$である。
+\end{lemma}
+\begin{proof}
+$y$の$M$での自由な出現の個数を$o\ge1$とすると、$v\neq y$について
+\[
+ c_v(M[y:=N])=c_v(M)+o\,c_v(N)\ge c_v(M)+c_v(N)=c_v((\lambda y.M)N)
+\]
+である。代入と縮約の後も、束縛変数は本体に1回以上現れる。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:betaeta}の証明]
+$\sem{\Theta}x\to_{\beta\eta}^{*}x(\sem{\Theta}x)$と仮定する。
+系\ref{cor:postpone}から
+\begin{equation}\label{eq:P}
+ \sem{\Theta}x\to_\beta^{*}P,\qquad P\etx x(\sem{\Theta}x)
+\end{equation}
+となる$P$がある。補題\ref{lem:etaexp}(iv)から$c_x(P)=2$である。
+
+\textbf{BWIの頭部簡約への帰着。}
+補題\ref{lem:unfold}を、恒等代入と$Z_1=\dots=Z_k=y$（$y$は$x$と異なる変数）で使うと
+\[
+ \sem{\Theta}x\underbrace{y\cdots y}_{k}\to_\beta^{*}xN_0Y_1\cdots Y_k,
+ \qquad N_0\etx\sem{\Theta}x,\quad Y_j\etx y
+\]
+となる。補題\ref{lem:lambda-factor}と補題\ref{lem:head-correspond}から、BWIの項$N,R_1,\dots,R_k$があって
+\[
+ \Theta x\underbrace{y\cdots y}_{k}\hred xNR_1\cdots R_k,
+ \qquad \sem{N}\to_\beta^{*}N_0,\quad \sem{R_j}\to_\beta^{*}Y_j
+\]
+である。
+$c_x(N_0)=1$、$c_y(N_0)=0$、$c_x(Y_j)=0$、$c_y(Y_j)=1$なので、
+補題\ref{lem:beta-monotone}から
+\[
+ c_x(N)\le1,\qquad c_y(N)=0,\qquad c_x(R_j)=0,\qquad c_y(R_j)\le1
+\]
+である。簡約は自由変数を新しく作らないので$c_x(N)=1$である。
+
+\textbf{主命題の適用。}
+$\Theta$は閉項なので、$T=\Theta xy\cdots y$の葉の列は$\Sigma^*xy^k$に属する。
+命題\ref{prop:main}から、閉項$U$と、葉が$y$だけの項の列$\vec D$があって
+\[
+ UNz\vec D\red S,\qquad \leafword(S)=xzy^k
+\]
+となる。$S$は定数を含まないので、$\sem{S}=S$は$\beta$正規形であり、$c_x(S)=1$である。
+
+\textbf{矛盾の導出。}
+\eqref{eq:P}と$N_0\etx\sem{\Theta}x$に補題\ref{lem:simulate}を繰り返し使うと、
+$N_0\to_\beta^{*}P'$、$P'\etx P$となる$P'$があり、$c_x(P')=c_x(P)=2$である。したがって
+\[
+ \sem{UNz\vec D}\to_\beta^{*}S,
+ \qquad
+ \sem{UNz\vec D}\to_\beta^{*}\sem{U}N_0z\sem{\vec D}\to_\beta^{*}\sem{U}P'z\sem{\vec D}
+\]
+である（$\sem{\vec D}$は$\vec D$の各項を翻訳した列）。
+$\beta$簡約の合流性と$S$が正規形であることから、$\sem{U}P'z\sem{\vec D}\to_\beta^{*}S$である。
+しかし左辺は$x$を2個、右辺は1個含む。補題\ref{lem:beta-monotone}に反する。
+\end{proof}
+$\eta$を含む簡約の合流性は使っていない。
+
+\begin{proof}[系\ref{thm:beta}の証明]
+$\to_\beta$は$\to_{\beta\eta}$に含まれるので、定理\ref{thm:betaeta}から従う。
+\end{proof}

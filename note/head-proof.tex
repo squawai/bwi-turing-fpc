@@ -1,0 +1,203 @@
+\section{頭部簡約による証明}\label{sec:head}
+この節では、BWIとBMIを並行して扱う。
+証明は次のように進む。
+まず、変数を頭に持つ項$vR$に至る簡約列を、頭部簡約とそれに続く引数の簡約に分解する（補題\ref{lem:factor}）。
+$\Theta x\red x(\Theta x)$とすると、この列で$x$が項の先頭に出るまでに、$x$はちょうど一度だけ複製される。
+複製でできた二つの同じ項のうち、右側を新しい変数に置き換えて、同じ頭部簡約をたどる（命題\ref{prop:main}）。
+すると合流性から、複製された項をどう簡約しても$x$は増えないと分かる（系\ref{cor:stable}）。
+ところが、その項は$\Theta x$を経て$x(\Theta x)$に簡約されるので、矛盾する。
+
+\subsection{頭部簡約}
+項は、葉$H$と項$A_1,\dots,A_m$（$m\ge0$）によって$HA_1\cdots A_m$と一意に書ける。
+$H$をこの項の\emph{頭}という。頭は最初の葉である。
+$\vec D$は項の有限列を表す。
+
+\begin{definition}[頭部簡約]\label{def:head}
+考えている体系の規則で頭の定数を縮約する1ステップの簡約を$\to_h$と書く。
+\[
+ \B abc\vec D\to_h a(bc)\vec D,\qquad
+ \W ab\vec D\to_h abb\vec D,\qquad
+ \M a\vec D\to_h aa\vec D,\qquad
+ \I a\vec D\to_h a\vec D.
+\]
+反射推移閉包を$\hred$と書く。
+\end{definition}
+
+\begin{lemma}[頭部簡約への分解]\label{lem:factor}
+$v$を変数とする。$t\red vR$ならば、$t\hred vN$かつ$N\red R$となる$N$がある。
+\end{lemma}
+\begin{proof}
+関係$t\std s$を次の規則で帰納的に定める。
+\begin{enumerate}[label=(\alph*)]
+\item $t\std t$。
+\item $t_1\std s_1$、$t_2\std s_2$ならば$t_1t_2\std s_1s_2$。
+\item $t\to_h t'$、$t'\std s$ならば$t\std s$。
+\end{enumerate}
+$t\std s$ならば$t\red s$である。また、$t\std s$の導出についての帰納法で次の二つが分かる。
+\begin{enumerate}[label=(\roman*)]
+\item $t\std s_1s_2$ならば、$t\hred t_1t_2$、$t_1\std s_1$、$t_2\std s_2$となる$t_1,t_2$がある。
+\item $H$が葉で$t\std H$ならば、$t\hred H$である。
+\end{enumerate}
+
+$t\std s$かつ$s\to s'$ならば$t\std s'$であることを、縮約する位置についての帰納法で示す。
+根で$s=\B abc$を縮約するときは、(i)と(ii)を繰り返し使って
+\[
+ t\hred \B a'b'c',\qquad a'\std a,\quad b'\std b,\quad c'\std c
+\]
+を得る。$\B a'b'c'\to_h a'(b'c')\std a(bc)$なので、$t\std a(bc)$である。
+ほかの規則も同様である。
+真の部分項で縮約するときは、(i)で左右の項に分け、縮約する側に帰納法の仮定を使う。
+
+したがって$t\red vR$ならば$t\std vR$であり、(i)と(ii)から$t\hred vN$、$N\std R$となる$N$がある。
+\end{proof}
+
+\subsection{変数が末尾に並ぶ性質}
+\begin{lemma}[変数が末尾に並ぶ性質]\label{lem:tail}
+$X$を変数の有限列とする。$\leafword(t)\in\Sigma^*X$、$t\to_h t'$で、
+どの変数の出現数も増えないならば、$\leafword(t')\in\Sigma^*X$である。
+\end{lemma}
+\begin{proof}
+$\B$と$\I$の縮約は最初の葉を消すだけである。
+$\W$と$\M$の縮約は、最初の葉を消し、ある引数の葉の列をその位置で二度繰り返す。
+出現数の仮定からその引数は変数を含まないので、その葉は$\Sigma^*$の部分にある。
+\end{proof}
+出現数の仮定は外せない。例えば$\W\I x\to_h\I xx$では、$\Sigma^*x$の形が崩れる。
+
+\subsection{代入前の項への頭部簡約の持ち上げ}
+\begin{lemma}\label{lem:lift}
+$z$を変数とし、$S$の頭は$z$でないとする。
+$S[z:=V]\to_h w$ならば、$S\to_h S'$かつ$w=S'[z:=V]$となる$S'$がある。
+\end{lemma}
+\begin{proof}
+$S=HA_1\cdots A_m$（$H\neq z$）と書くと、
+$S[z:=V]=H\,A_1[z:=V]\cdots A_m[z:=V]$である。
+頭部簡約の規則が使えるかどうかは、頭の定数と引数の個数だけで決まる。
+したがって$S$にも同じ規則が使える。
+\end{proof}
+$z$が$A_i$の中のどの位置にあるかは問わない。
+
+\subsection{主命題}
+$x,y,z$を相異なる変数とし、$y$が$k$個続く列を$y^k$と書く。
+
+\begin{proposition}\label{prop:main}
+現れる変数が$x,y$に限られる項$T$について、$\leafword(T)\in\Sigma^*xy^k$、
+\[
+ T\hred xNR_1\cdots R_k
+\]
+とし、右辺は$x$を2個、$y$を$k$個以下含むとする。
+このとき、項$K$と、葉を順に並べると$y^k$になる項の列$\vec D$があって
+\[
+ Kz\vec D\hred S,\qquad \leafword(S)=xzy^k
+\]
+となる。ここで$K$は、BWIではある閉項$U$によって$K=UN$、BMIでは$K=N$である。
+\end{proposition}
+\begin{proof}
+\textbf{$x$が複製されるステップの特定。}
+$T$は$x$を1個、右辺は2個含む。補題\ref{lem:monotone}から、
+頭部簡約の列には$x$が1個から2個になるステップ$u\to_h u'$がある。
+$T$は$y$を$k$個含むので、列の途中で$y$は増えない。
+補題\ref{lem:tail}から$\leafword(u)\in\Sigma^*xy^k$である。
+このステップは、$x$を含む$V$を複製する縮約
+\[
+ u=\W UV\vec D\to_h UVV\vec D=u'
+ \qquad\text{または}\qquad
+ u=\M V\vec D\to_h VV\vec D=u'
+\]
+である。$y$は増えないので、$V$は$y$を含まない。
+$u$の葉の列の形から、$U$は閉項で、$\vec D$の葉を順に並べると$y^k$になる。
+$K_0\defeq UV$（BMIでは$K_0\defeq V$）と置くと、$u'=K_0V\vec D$である。
+
+\textbf{右側の$V$の変数$z$への置き換え。}
+$S_0\defeq K_0z\vec D$と置く。$u'=S_0[z:=V]$、$\leafword(S_0)\in\Sigma^*xzy^k$である。
+$u'\hred xNR_1\cdots R_k$の各ステップに補題\ref{lem:lift}を使って、
+\[
+ S_0\hred S,\qquad S[z:=V]=xNR_1\cdots R_k
+\]
+となる$S$を得る。実際、途中の項を$S_i$とすると、$S_i[z:=V]$の$x$は2個で、
+\[
+ c_x(S_i[z:=V])=c_x(S_i)+c_z(S_i)
+\]
+である。単調性から右辺の二項はどちらも1以上なので、ともに1である。
+$y$も増えないので、補題\ref{lem:tail}から$\leafword(S_i)\in\Sigma^*xzy^k$となる。
+$S_i$の頭は定数か$x$であって$z$ではないから、次のステップにも補題\ref{lem:lift}を使える。
+
+\textbf{終点の形の決定。}
+$S[z:=V]$の頭は$x$なので、$S$の頭も$x$であり、$\leafword(S)=xzy^k$である。
+$S=xA_0A_1\cdots A_k$と書くと、$k+1$個の引数が合わせて$k+1$個の葉を持つ。
+したがってどの引数も一つの葉であり、$A_0=z$である。
+$S[z:=V]=xNR_1\cdots R_k$の最初の引数を比べて$V=N$を得る。
+\end{proof}
+この証明では、複製された右側の$V$の中は、終点まで一度も縮約されない。
+そのため、$V$はそのまま$N$になる。
+複製の直後には左右の項が等しいので、左側の$V$も$N$である。したがって、$K=UN$（BMIでは$K=N$）である。
+系\ref{cor:stable}では、この左側の$N$をどう簡約しても$x$が増えないことを示す。
+
+\begin{lemma}[正規形による出現数の上限]\label{lem:normal-bound}
+$s\red n$で$n$が正規形ならば、任意の$s\red t$と変数$v$について$c_v(t)\le c_v(n)$である。
+\end{lemma}
+\begin{proof}
+合流性により$t$と$n$は共通の簡約先を持つ。
+$n$は正規形なので$t\red n$である。出現数の単調性を使う。
+\end{proof}
+
+\begin{corollary}[残りの項における出現数の不変性]\label{cor:stable}
+変数が$x$だけの項$T$について、$\leafword(T)\in\Sigma^*x$、$T\hred xN$、$c_x(N)=1$とする。
+$N\red P$ならば$c_x(P)=1$である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:main}を$k=0$で使う。$\vec D$は空であり、葉が$x,z$の順に並ぶ項は$xz$しかない。
+BWIでは、閉項$U$について$UNz\red xz$であり、$UNz\red UPz$でもある。
+$xz$は正規形なので、補題\ref{lem:normal-bound}から
+$c_x(P)=c_x(UPz)\le c_x(xz)=1$となる。
+BMIでは$U$を除いて同じである。
+$c_x(P)\ge1$は単調性から従う。
+\end{proof}
+
+\subsection{非存在}
+\begin{theorem}[BWIにおける非存在]\label{thm:bwi}
+BWIの閉項$\Theta$で$\Theta x\red x(\Theta x)$を満たすものは存在しない。
+\end{theorem}
+\begin{theorem}[BMIにおける非存在]\label{thm:bmi}
+BMIの閉項$\Theta$で$\Theta x\red x(\Theta x)$を満たすものは存在しない。
+\end{theorem}
+\begin{proof}[定理\ref{thm:bwi}と定理\ref{thm:bmi}の証明]
+そのような$\Theta$があるとする。
+補題\ref{lem:factor}から、$\Theta x\hred xN$、$N\red\Theta x$となる$N$がある。
+簡約は変数を新しく作らないので$c_x(N)\ge1$であり、単調性から$c_x(N)\le c_x(\Theta x)=1$である。
+$\Theta$は閉項なので$\leafword(\Theta x)\in\Sigma^*x$となり、系\ref{cor:stable}を$T=\Theta x$に使える。
+ところが
+\[
+ N\red\Theta x\red x(\Theta x)
+\]
+であり、右辺は$x$を2個含む。矛盾である。
+\end{proof}
+
+\begin{example}
+$F\defeq\B(\W\I)(\B\I)$とすると、
+\[
+ Fx\to_h\W\I(\B\I x)\to_h\I(\B\I x)(\B\I x)\to_h\B\I x(\B\I x)
+ \to_h\I(x(\B\I x))\to_h x(\B\I x)
+\]
+である。命題\ref{prop:main}の$U$と$N$は$U=\I$、$N=\B\I x$で、
+\[
+ \I(\B\I x)z\to_h\B\I xz\to_h\I(xz)\to_h xz
+\]
+となる。$N=\B\I x$は正規形なので、$x$を増やさない。
+\end{example}
+
+\begin{remark}[BMIについての別証明]\label{rem:embedding}
+BMI項の$\M$を$\W\I$に置き換え、$\B$、$\I$、変数、適用を保存する翻訳$\varphi$を考える。
+\[
+ \varphi(\M a)=\W\I\varphi(a)\to\I\varphi(a)\varphi(a)\to\varphi(a)\varphi(a)=\varphi(aa)
+\]
+なので、BMIで$s\red t$ならばBWIで$\varphi(s)\red\varphi(t)$である。
+翻訳は閉項を閉項に移すから、定理\ref{thm:bmi}は定理\ref{thm:bwi}からも従う。
+\end{remark}
+
+\subsection{結果の範囲}\label{subsec:scope}
+定理\ref{thm:bwi}と定理\ref{thm:bmi}は、任意の位置の縮約を許した簡約についての主張である。
+頭部簡約は証明の中で使うだけで、簡約戦略についての仮定ではない。
+
+また、これらは簡約$\Theta x\red x(\Theta x)$の非存在を示すもので、
+等式$\Theta x=_w x(\Theta x)$の非存在を示すものではない。
+BWIには$=_w$の意味の不動点コンビネータがある（\S\ref{sec:intro}の$Y=\B(\W\I)(\B\W\B)$）。

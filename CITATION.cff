@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: この形式化を使うときは、次の書誌で引用してください。
+title: BWI・BMI における Turing 型不動点コンビネータの非存在: Lean 4 による形式化
+type: software
+license: Apache-2.0
+version: 1.0.0
+authors:
+  - family-names: 川井
+    given-names: 新
+    website: https://quawai.kyoto/
+repository-code: https://github.com/squawai/bwi-turing-fpc
+keywords:
+  - combinatory logic
+  - fixed-point combinator
+  - lambda calculus
+  - term rewriting
+  - Lean 4

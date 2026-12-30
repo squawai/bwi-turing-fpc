@@ -1,0 +1,30 @@
+{
+  "title": "BWI・BMI における Turing 型不動点コンビネータの非存在: Lean 4 による形式化",
+  "upload_type": "software",
+  "description": "<p>コンビネータ B・W・I だけからなる閉項 Θ で、変数 x について Θx →* x(Θx) を満たすものが存在しないことの、Lean 4 による形式化です。B・M・I についても同じ結果を示し、BWI については、λ項に翻訳して βη 簡約を許しても対応する項が存在しないことを示します。証明を自然言語（日本語）で書いた PDF を付けています。</p><p>A Lean 4 formalization of the proof that there is no closed term Θ over the combinators B, W, I such that Θx →* x(Θx) for a variable x. The same result is shown for B, M, I, and the result for BWI is extended to βη-reduction in the λ-calculus. A natural-language version of the proofs (in Japanese) is included as a PDF.</p><p>ライセンス: Apache License 2.0。License: Apache License 2.0.</p>",
+  "creators": [
+    {
+      "name": "川井, 新"
+    }
+  ],
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "jpn",
+  "keywords": [
+    "combinatory logic",
+    "fixed-point combinator",
+    "lambda calculus",
+    "term rewriting",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.37108",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:2609.21765",
+      "relation": "references"
+    }
+  ]
+}

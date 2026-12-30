@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "bwi_turing_fpc",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

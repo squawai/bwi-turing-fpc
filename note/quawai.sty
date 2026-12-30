@@ -1,0 +1,69 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{quawai}[2026/11/23 v1.0 Shin Kawai common style]
+
+\newif\ifquawai@en \quawai@enfalse
+\DeclareOption{ja}{\quawai@enfalse}
+\DeclareOption{en}{\quawai@entrue}
+\ProcessOptions\relax
+
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{bussproofs}
+
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\theoremstyle{plain}
+\ifquawai@en
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{conjecture}[theorem]{Conjecture}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{example}[theorem]{Example}
+  \newtheorem{problem}[theorem]{Problem}
+  \theoremstyle{remark}
+  \newtheorem*{remark}{Remark}
+\else
+  \newtheorem{theorem}{定理}[section]
+  \newtheorem{lemma}[theorem]{補題}
+  \newtheorem{proposition}[theorem]{命題}
+  \newtheorem{corollary}[theorem]{系}
+  \newtheorem{conjecture}[theorem]{予想}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{定義}
+  \newtheorem{example}[theorem]{例}
+  \newtheorem{problem}[theorem]{問題}
+  \theoremstyle{remark}
+  \newtheorem*{remark}{注}
+  \renewcommand{\proofname}{証明}
+\fi
+
+\ifquawai@en
+  \newcommand{\quawai@verifiedname}{Verified}
+  \newcommand{\quawai@unverifiedname}{Not yet verified}
+\else
+  \newcommand{\quawai@verifiedname}{検証}
+  \newcommand{\quawai@unverifiedname}{未検証}
+\fi
+\newcommand{\verified}[1]{\par\noindent{\small\textbf{\quawai@verifiedname:} #1}\par\medskip}
+\newcommand{\unverified}[1]{\par\noindent{\small\textbf{\quawai@unverifiedname:} #1}\par\medskip}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pow}{\mathcal{P}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\defiff}{\mathrel{:\Longleftrightarrow}}
+\newcommand{\seq}{\Rightarrow}
+\newcommand{\proves}[1][]{\mathrel{\vdash_{#1}}}
+\renewcommand{\models}[1][]{\mathrel{\vDash_{#1}}}
+\newcommand{\sem}[1]{[\![ #1 ]\!]}
+\newcommand{\sys}[1]{\mathbf{#1}}
+\newcommand{\red}{\to^{*}}
+\newcommand{\redp}{\to^{+}}
+
+\endinput

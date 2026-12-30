@@ -1,0 +1,27 @@
+name = "bwi_turing_fpc"
+version = "1.0.0"
+defaultTargets = ["BWI", "MultiVar", "Layered", "HeadProof", "BetaVersion", "BetaEtaVersion", "BMI", "Check"]
+
+[[lean_lib]]
+name = "BWI"
+
+[[lean_lib]]
+name = "MultiVar"
+
+[[lean_lib]]
+name = "Layered"
+
+[[lean_lib]]
+name = "HeadProof"
+
+[[lean_lib]]
+name = "BetaVersion"
+
+[[lean_lib]]
+name = "BetaEtaVersion"
+
+[[lean_lib]]
+name = "BMI"
+
+[[lean_lib]]
+name = "Check"

@@ -1,0 +1,149 @@
+\section{はじめに}\label{sec:intro}
+
+不動点コンビネータとは、変数$x$について$Yx=_w x(Yx)$を満たす閉項$Y$をいう。
+これを使うと再帰を表せる。
+ここで$\red$は簡約を、$=_w$は簡約から生成される同値関係（弱変換）を表す。
+$=_w$を$\red$に替えて、$Yx\red x(Yx)$を求めると、条件は強くなる。
+このとき$Yx$は、簡約だけで、同じ形のまま$x$の引数として再び現れる。
+本稿で考えるのは、この強い条件である。
+
+まず、$=_w$についての次の問題を考える。
+\begin{problem}[Smullyan~\cite{Smullyan}; TLCA Problem 4~\cite{TLCA4}]\label{prob:smullyan}
+規則
+\[
+ \B abc\to a(bc),\qquad \M a\to aa
+\]
+のもとで、$\B$と$\M$だけからなる閉項$Y$であって、変数$x$について
+\[
+ Yx=_w x(Yx)
+\]
+を満たすもの（不動点コンビネータ）は存在するか。
+\end{problem}
+
+$=_w$を$\red$に替えると、次の問題になる。
+\begin{problem}[簡約版]\label{prob:reduction}
+$\B$と$\M$だけからなる閉項$Y$であって、変数$x$について$Yx\red x(Yx)$を満たすものは存在するか。
+\end{problem}
+Statman~\cite[\S1(b)]{Statman1993}はこれに否定的に答えている。
+Statman~\cite{Statman1993}によれば、Wos と McCune も別の方法で同じ結果を得ている~\cite{WosMcCune1988}。
+
+今村は、もとの問題\ref{prob:smullyan}を$\I$も許す形に拡張し、これに否定的に答えている。
+\begin{theorem}[{今村~\cite[Theorem 3.1]{Imamura2609}}]\label{thm:imamura}
+$r\ge1$とする。$x$を含まない有限のBMI項$Y$について、$Yx\neq_w x^r(Yx)$である。
+特に、BMIには$=_w$の意味の不動点コンビネータは存在しない。
+\end{theorem}
+ここで$x^r(t)=x(x(\cdots x(t)\cdots))$（$x$が$r$個）である。
+$Yx\red x(Yx)$ならば$Yx=_w x(Yx)$なので、
+問題\ref{prob:reduction}で$\I$も許した場合にそのような閉項がないことも、この定理から従う。
+
+Chen~\cite{Chen2026}は、$\B$、$\M$、$\I$を$\lambda$項とみて、$\beta\eta$同値でも同様の結果を示している。
+すなわち、$\B$、$\M$、$\I$と$x$以外の変数から作った項$Y$と$q\ge1$について、
+$Yx\neq_{\beta\eta}x^q(Yx)$である。
+これは査読前のプレプリントで、$Y$が閉項の場合はLeanで形式化されている。
+
+Smullyanの問題の研究では、規則が引数の順序を入れ替えるかどうかが注目されてきた~\cite[\S6.1]{Imamura2610}。
+規則$Xa_1\cdots a_n\to t$が\emph{置換効果}を持つとは、ある$i<j$について、
+$t$の中で$a_j$のある出現が$a_i$のある出現より前（左）にあることをいう~\cite[\S6.1]{Imamura2610}。
+例えば$\mathbf{C}abc\to acb$は置換効果を持ち、$\B$、$\M$、$\I$、$\W$の規則は持たない。
+しかし、置換効果を持たないというだけでは、BMIに不動点コンビネータがないことを説明できない。
+同じく置換効果を持たないBWIには、$=_w$の意味の不動点コンビネータがある。
+実際、$Y\defeq\B(\W\I)(\B\W\B)$、$A\defeq\B\W\B x$と置くと
+\[
+ Yx\to \W\I A\to \I AA\to AA\to \W(\B x)A\to \B xAA\to x(AA)
+\]
+であり、$x(Yx)\red x(AA)$でもあるから$Yx=_w x(Yx)$となる
+（\cite[\S6.1]{Imamura2610}、構成は\cite[p.~178]{CurryFeysCraig}）。
+
+Turingの不動点コンビネータ$\Theta\defeq\theta\theta$、$\theta\defeq\lambda ab.\,b(aab)$は
+\[
+ \Theta x\to_\beta (\lambda b.\,b(\theta\theta b))x\to_\beta x(\theta\theta x)=x(\Theta x)
+\]
+と$\beta$簡約されるので、この強いほうの条件を満たす。
+これを組合せ論理に移すと、例えば$\theta$は$\W(\B(\B\W(\mathbf{C}\B)))$となる~\cite[\S6.2]{Imamura2610}。
+ここで使った$\mathbf{C}$の規則は、先に見たとおり置換効果を持つ。
+
+今村~\cite[\S6.2]{Imamura2610}は、$\Theta x\red x(\Theta x)$を満たす閉項を
+Turing型不動点コンビネータ（Turing-type fixed-point combinator）と呼び、
+置換効果を持たないBWIにもこれがあるかを問うた。
+先に見たとおり、BWIには$=_w$の意味の不動点コンビネータがある。
+しかし、そこで挙げた$Y$はTuring型ではない~\cite[\S6.1]{Imamura2610}。
+\begin{problem}[{今村~\cite[Problem 6.2]{Imamura2610}}]\label{prob:5.2}
+BWIの閉項$\Theta$であって、変数$x$について$\Theta x\red x(\Theta x)$を満たすものは存在するか。
+\end{problem}
+
+$\sem{\B}=\lambda abc.\,a(bc)$、$\sem{\W}=\lambda ab.\,abb$、$\sem{\I}=\lambda a.\,a$とし、
+適用と変数をそのまま写す翻訳を$\sem{\cdot}$と書く。
+本稿の主結果は次の二つである。
+\begin{itemize}
+\item BWIにおけるTuring型不動点コンビネータの非存在（定理\ref{thm:bwi}）。
+\item $\sem{\Theta}x\to_{\beta\eta}^{*}x(\sem{\Theta}x)$を満たすBWIの閉項$\Theta$の非存在（定理\ref{thm:betaeta}）。
+\end{itemize}
+前者は問題\ref{prob:5.2}への否定的な解答である。
+後者の$\beta\eta$簡約は$\lambda$の下の簡約も許す。
+特に、$\beta$簡約だけの場合も、このような$\Theta$は存在しない（系\ref{thm:beta}）。
+あわせて、問題\ref{prob:reduction}で$\I$も許したBMI版を、同じ証明で示す（定理\ref{thm:bmi}）。
+BMI版は定理\ref{thm:imamura}からも従うので、これは既知の結果の別証明である。
+
+以上を合わせると、BMIには、$=_w$の意味の不動点コンビネータもTuring型もない。
+BWIには前者があり、後者はない。
+したがってBWIでは、この二つの条件に対する答えが分かれる。
+
+表\ref{tab:fpc}に、BMI、BWI、SKIの三つの体系に不動点コンビネータがあるかどうかを、六つの条件に分けて示す。
+SKIの規則は$\mathbf{S}abc\to ac(bc)$、$\mathbf{K}ab\to a$、$\I a\to a$である。
+$\lambda$項についての条件では、$\sem{\M}=\lambda a.\,aa$、$\sem{\mathbf{S}}=\lambda abc.\,ac(bc)$、
+$\sem{\mathbf{K}}=\lambda ab.\,a$とする。
+\begin{table}[htbp]
+\centering
+\caption{条件を満たす閉項$Y$の有無。網かけの太字は、本稿で証明するもの}\label{tab:fpc}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l l l l@{}}
+\hline
+& 条件 & BMI & BWI & SKI\\
+\hline
+等式
+& $Yx=_w x(Yx)$ & なし~\cite{Imamura2609} & あり~\cite{CurryFeysCraig} & あり\\
+& $\sem{Y}x=_\beta x(\sem{Y}x)$ & なし~\cite{Chen2026} & あり & あり\\
+& $\sem{Y}x=_{\beta\eta} x(\sem{Y}x)$ & なし~\cite{Chen2026} & あり & あり\\
+\hline
+簡約
+& $Yx\red x(Yx)$ & \ours なし（定理\ref{thm:bmi}、別証明） & \ours なし（定理\ref{thm:bwi}） & あり\\
+（Turing型）& $\sem{Y}x\to_\beta^{*}x(\sem{Y}x)$ & なし~\cite{Chen2026} & \ours なし（系\ref{thm:beta}） & あり\\
+& $\sem{Y}x\to_{\beta\eta}^{*}x(\sem{Y}x)$ & なし~\cite{Chen2026} & \ours なし（定理\ref{thm:betaeta}） & あり\\
+\hline
+\end{tabular}
+\end{table}
+
+等式と簡約のどちらでも、上の行の条件を満たす$Y$は下の行の条件も満たす。
+また、簡約の条件を満たす$Y$は、対応する等式の条件も満たす。
+文献を付けていない「あり」と、BMIの$\lambda$項についての「なし」は、これらの関係から従う。
+SKIでは、$\B$、$\mathbf{C}$、$\W$を$\mathbf{S}$、$\mathbf{K}$、$\I$で表せるので、
+先の$\theta=\W(\B(\B\W(\mathbf{C}\B)))$による$\theta\theta$が$\theta\theta x\red x(\theta\theta x)$を満たし、六つの条件をすべて満たす。
+
+本稿の証明では、葉の列において変数が末尾にまとまって現れることを使う。
+これに近い性質は、既に知られている。
+Wos と McCune~\cite[p.~128]{WosMcCune1988report}は、簡約の各ステップで$x$が最後の記号に留まることを観察している。
+Statman~\cite[Lemma 2]{Statman1993}は、$F$が$\B$と$\M$だけからなる正規形で$Fx\red X$ならば、
+$x$を含む$X$のどの部分項でも$x$が最も右の記号であることを述べている。
+今村~\cite[Lemma 3.2]{Imamura2609}は、$P$が$x$を含まないBMIの正規形ならば、
+$Px$から最左最内簡約で到達するどの項でも
+最右の葉が$x$であり、すべての可簡約基（縮約できる部分項）がその葉を含むことを示した。
+後半はBWIでは成り立たない。先の$Y$は$x$を含まないBWIの正規形であるが、
+$A_x\defeq\W(\B x)$と置くと、最左最内簡約で
+\[
+ Yx\to_{\mathrm{li}}\W\I A\to_{\mathrm{li}}\W\I A_x\to_{\mathrm{li}}(\I A_x)A_x
+\]
+となり、最後の項の可簡約基$\I A_x$は最右の葉を含まない~\cite[\S4.3]{Imamura2609}。
+一方、前半に当たる性質は、BWIでも任意の位置の簡約について成り立つ。
+各規則の両辺は最右の葉が同じなので、簡約は項全体の最右の葉を変えないからである。
+本稿の補題\ref{lem:tail}は、変数の出現数が増えない頭部簡約のステップに限って、
+最右の葉だけでなく、葉の列全体の形$\Sigma^*X$が保たれることを述べる。
+
+\S\ref{sec:prelim}で用語と、二つの体系に共通の性質を準備する。
+\S\ref{sec:head}でBWIとBMIにTuring型不動点コンビネータがないことを頭部簡約によって示し、
+\S\ref{sec:lambda}で$\lambda$項に翻訳した場合を扱う。
+
+本稿は、Lean 4による形式化（\url{https://github.com/squawai/bwi-turing-fpc}）の自然言語版である。
+定理\ref{thm:bwi}、定理\ref{thm:betaeta}、系\ref{thm:beta}と、
+定理\ref{thm:bmi}の\S\ref{rem:embedding}の注による証明を形式化した。
+本稿の主張と形式化の宣言との対応は、リポジトリの\path{README.md}に示す。

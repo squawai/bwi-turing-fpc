@@ -1,0 +1,138 @@
+% !TEX program = lualatex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[top=22mm,bottom=24mm,left=22mm,right=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{quawai}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={BWI・BMIにおけるTuring型不動点コンビネータの非存在},
+  pdfauthor={川井 新}}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\W}{\mathbf{W}}
+\newcommand{\I}{\mathbf{I}}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\ours}{\cellcolor{black!14}\bfseries}
+\DeclareMathOperator{\leafword}{wd}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\hred}{\to_h^{*}}
+\newcommand{\std}{\mathrel{\Rightarrow}}
+\newcommand{\etx}{\mathrel{\triangleright}}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{2}
+\title{BWI・BMIにおける\\Turing型不動点コンビネータの非存在\\
+  \large 頭部簡約と、変数が末尾に並ぶ性質による証明}
+\author{川井 新}
+\date{2026/12/31}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+コンビネータ$\B$、$\W$、$\I$だけからなる体系BWIには、$Yx=_w x(Yx)$を満たす閉項$Y$がある。
+ここで$=_w$は、簡約から生成される同値関係である。
+本稿では、弱変換を簡約に置き換えた条件$\Theta x\red x(\Theta x)$を満たす閉項$\Theta$が、BWIに存在しないことを示す。
+今村はこのような項をTuring型不動点コンビネータと呼び、BWIにあるかを問うた。
+本稿の結果は、この問いへの否定的な答えである。
+さらに、BWIの閉項を$\lambda$項に翻訳し、$\lambda$の下の簡約を含む$\beta\eta$簡約を許しても、
+同じ条件を満たすものは存在しないことを示す。
+$\W$の代わりに$\M$を持つBMIにも同じ証明が使え、既知の結果の別証明になる。
+証明では、簡約列を頭部簡約とそれに続く引数の簡約に分解し、$x$がただ一度複製されるところに注目する。
+複製された右側の項を新しい変数に置き換えて合流性を使うと、その項をどう簡約しても$x$は増えないと分かり、矛盾する。
+BWIと$\lambda$項についての二つの定理は、Lean 4で形式化した。
+\end{abstract}
+
+\medskip
+
+\input{background}
+
+\section{共通の準備}\label{sec:prelim}
+\subsection{項・簡約・Turing型不動点コンビネータ}
+項は変数、指定された定数、二項適用からなる有限木とし、適用は左結合とする。
+閉項とは変数を含まない項である。
+BWIとBMIの1ステップの簡約は、それぞれ次の規則を適用の左右の文脈で閉じた関係とする。
+\begin{align*}
+\mathrm{BWI}:&\quad \B abc\to a(bc),\qquad \W ab\to (ab)b,\qquad \I a\to a,\\
+\mathrm{BMI}:&\quad \B abc\to a(bc),\qquad \M a\to aa,\qquad \I a\to a.
+\end{align*}
+規則の左辺の形の部分項を右辺に置き換えることを縮約という。
+どの位置で縮約してもよい。反射推移閉包を$\red$、推移閉包を$\redp$と書く。
+$\eta$規則、外延性、逆向きの展開は含めない。
+
+\begin{definition}[Turing型不動点コンビネータ]\label{def:strong}
+今村~\cite[\S6.2]{Imamura2610}にならい、変数$x$について$Fx\red x(Fx)$を満たす閉項$F$を、Turing型不動点コンビネータと呼ぶ。
+右辺の$F$は左辺と構文的に同じ項でなければならない。
+\end{definition}
+閉項$F$について始点と終点は異なるので、$\red$を$\redp$に置き換えても同じ条件になる。
+
+変数$v$の出現数を$c_v(t)$、葉を左から読んだ列を$\leafword(t)$と書く。
+定数の集合を$\Sigma$で表す。BWIでは$\Sigma=\{\B,\W,\I\}$、BMIでは$\Sigma=\{\B,\M,\I\}$である。
+例えば$\leafword(t)\in\Sigma^*x$は、定数の列に続いて$x$がちょうど1個現れることを意味する。
+
+\subsection{出現数の単調性と合流性}
+\begin{lemma}[出現数の単調性]\label{lem:monotone}
+BWIでもBMIでも、$s\red t$ならば、任意の変数$v$について$c_v(s)\le c_v(t)$である。
+また、簡約によって新しい変数は導入されない。
+\end{lemma}
+\begin{proof}
+$\B$と$\I$は各変数の出現数を保存する。複製の規則では
+\[
+ c_v((ab)b)-c_v(\W ab)=c_v(b)\ge0,
+ \qquad c_v(aa)-c_v(\M a)=c_v(a)\ge0.
+\]
+文脈内でも増分は同じなので、簡約列の長さについての帰納法で結論を得る。
+どの規則の右辺にも、左辺になかった変数は現れない。
+\end{proof}
+
+\begin{lemma}[合流性]\label{lem:confluence}
+BWIとBMIの簡約関係は、ともに合流性を持つ。
+\end{lemma}
+\begin{proof}
+適用を二項関数記号と見ると、両体系の規則は左線形であり、
+非変数位置に重なりを持たない。従って直交系の合流性が適用できる。停止性は仮定しない。
+\end{proof}
+
+\input{head-proof}
+\input{lambda-version}
+\input{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Chen2026}
+Z.~Chen.
+\newblock No fixed-point combinator from {B} and {M}, even up to $\beta\eta$-conversion.
+\newblock Preprint, 2026. \url{https://doi.org/10.5281/zenodo.23854830}.
+\bibitem{CurryFeysCraig}
+H.~B. Curry, R.~Feys, and W.~Craig.
+\newblock \emph{Combinatory Logic}, Vol.~I.
+\newblock North-Holland, Amsterdam, 1958.
+\bibitem{Imamura2609}
+T.~Imamura.
+\newblock Bluebirds and mockingbirds cannot produce a fixed-point combinator.
+\newblock \emph{Logical Methods in Computer Science}, in press. arXiv:2609.21765v4, 2026.
+\bibitem{Imamura2610}
+T.~Imamura.
+\newblock Fixed-point combinators in algebras of bluebirds and mockingbirds.
+\newblock arXiv:2610.37108v3, 2026.
+\bibitem{Smullyan}
+R.~Smullyan.
+\newblock \emph{To Mock a Mockingbird}.
+\newblock Knopf, New York, 1985.
+\bibitem{Statman1993}
+R.~Statman.
+\newblock Some examples of non-existent combinators.
+\newblock \emph{Theoretical Computer Science}, 121(1):441--448, 1993.
+\bibitem{TLCA4}
+R.~Statman.
+\newblock Problem \#4, TLCA list of open problems.
+\newblock \url{https://tlca.di.unito.it/opltlca/}.
+\bibitem{WosMcCune1988}
+L.~Wos and W.~McCune.
+\newblock The absence and presence of fixed point combinators.
+\newblock Preprint, Argonne National Laboratory, October 1988.
+\bibitem{WosMcCune1988report}
+L.~Wos and W.~McCune.
+\newblock Searching for fixed point combinators by using automated theorem proving: a preliminary report.
+\newblock Technical Report ANL-88-10, Argonne National Laboratory, 1988.
+\end{thebibliography}
+
+\end{document}
